@@ -1,0 +1,10 @@
+module BetterEffects
+GaussianBlur 1.0 GaussianBlur.qml
+Mask 1.0 Mask.qml
+DropShadow 1.0 DropShadow.qml
+ColorOverlay 1.0 ColorOverlay.qml
+Glow 1.0 Glow.qml
+Desaturate 1.0 Desaturate.qml
+Blend 1.0 Blend.qml
+Displace 1.0 Displace.qml
+Warp 1.0 Warp.qml

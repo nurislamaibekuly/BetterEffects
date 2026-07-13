@@ -1,0 +1,79 @@
+import QtQuick
+
+Item {
+    id: root
+
+    property Item source
+    property real radius: 8.0
+    property real horizontalOffset: 8
+    property real verticalOffset: 8
+    property color color: "#80000000"
+
+    readonly property real __r: Math.max(0, radius)
+    readonly property real __ds: __r > 128 ? 4.0 : (__r > 32 ? 2.0 : 1.0)
+    readonly property real __kr: Math.max(1.0, Math.floor(__r / __ds))
+    readonly property real __sigma: __kr / 2.7
+    readonly property real __pad: Math.ceil(__r)
+    readonly property real __texW: Math.ceil(((source ? source.width : width) + __pad * 2) / __ds) || 1
+    readonly property real __texH: Math.ceil(((source ? source.height : height) + __pad * 2) / __ds) || 1
+    readonly property vector2d __px: Qt.vector2d(1.0 / __texW, 1.0 / __texH)
+
+    ShaderEffectSource {
+        id: srcTex
+        visible: false
+        sourceItem: root.source
+        sourceRect: Qt.rect(
+            -root.__pad, -root.__pad,
+            root.__texW * root.__ds,
+            root.__texH * root.__ds)
+        width: root.__texW
+        height: root.__texH
+        smooth: true
+    }
+
+    ShaderEffect {
+        id: shadowTint
+        visible: false
+        width: root.__texW
+        height: root.__texH
+        layer.enabled: true
+
+        property var src: srcTex
+        property color color: root.color
+
+        fragmentShader: "shaders/dropShadow.frag.qsb"
+    }
+
+    ShaderEffect {
+        id: blurH
+        visible: false
+        width: root.__texW
+        height: root.__texH
+        layer.enabled: true
+        layer.smooth: true
+
+        property real kernelRadius: root.__kr
+        property real sigma: root.__sigma
+        property var src: shadowTint
+        property vector2d pixelSize: root.__px.times(Qt.vector2d(1, 0))
+        property int transparentBorder: 0
+
+        fragmentShader: "shaders/gaussianBlur.frag.qsb"
+    }
+
+    ShaderEffect {
+        id: blurV
+        x: -root.__pad + root.horizontalOffset
+        y: -root.__pad + root.verticalOffset
+        width: root.__texW * root.__ds
+        height: root.__texH * root.__ds
+
+        property real kernelRadius: root.__kr
+        property real sigma: root.__sigma
+        property var src: blurH
+        property vector2d pixelSize: root.__px.times(Qt.vector2d(0, 1))
+        property int transparentBorder: 0
+
+        fragmentShader: "shaders/gaussianBlur.frag.qsb"
+    }
+}

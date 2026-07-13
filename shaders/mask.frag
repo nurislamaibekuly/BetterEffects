@@ -7,13 +7,21 @@ layout(std140, binding = 0) uniform buf {
     float threshold;
     float spread;
     int invert;
+    vec2 maskOffset;
+    vec2 maskScale;
 };
 layout(binding = 1) uniform sampler2D source;
 layout(binding = 2) uniform sampler2D maskSource;
 
 void main() {
     vec4 srcColor = texture(source, qt_TexCoord0);
-    float maskAlpha = texture(maskSource, qt_TexCoord0).a;
+
+    vec2 maskUv = (qt_TexCoord0 - maskOffset) / maskScale;
+    float maskAlpha = 0.0;
+    if (maskUv.x >= 0.0 && maskUv.x <= 1.0 &&
+        maskUv.y >= 0.0 && maskUv.y <= 1.0) {
+        maskAlpha = texture(maskSource, maskUv).a;
+    }
 
     float lower = max(0.0, threshold - spread * 0.5);
     float upper = min(1.0, threshold + spread * 0.5);

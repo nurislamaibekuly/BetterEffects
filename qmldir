@@ -8,3 +8,13 @@ Desaturate 1.0 Desaturate.qml
 Blend 1.0 Blend.qml
 Displace 1.0 Displace.qml
 Warp 1.0 Warp.qml
+OpacityMask 1.0 OpacityMask.qml
+FastBlur 1.0 FastBlur.qml
+InnerShadow 1.0 InnerShadow.qml
+BrightnessContrast 1.0 BrightnessContrast.qml
+HueSaturation 1.0 HueSaturation.qml
+Threshold 1.0 Threshold.qml
+Pixelate 1.0 Pixelate.qml
+ZoomBlur 1.0 ZoomBlur.qml
+RadialBlur 1.0 RadialBlur.qml
+MotionBlur 1.0 MotionBlur.qml

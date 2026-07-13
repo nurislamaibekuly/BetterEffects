@@ -34,6 +34,11 @@ Item {
         id: maskTex
         visible: false
         sourceItem: root.maskSource
+        sourceRect: Qt.rect(0, 0,
+            root.maskSource ? root.maskSource.width : width,
+            root.maskSource ? root.maskSource.height : height)
+        width: root.maskSource ? root.maskSource.width : width
+        height: root.maskSource ? root.maskSource.height : height
         hideSource: true
         smooth: true
     }

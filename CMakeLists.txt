@@ -8,6 +8,26 @@ qt6_add_qml_module(BetterEffects
     URI "BetterEffects"
     VERSION 1.0
     RESOURCE_PREFIX "/qt/qml"
+    QML_FILES
+        Mask.qml
+        GaussianBlur.qml
+        DropShadow.qml
+        ColorOverlay.qml
+        Glow.qml
+        Desaturate.qml
+        Blend.qml
+        Displace.qml
+        Warp.qml
+        OpacityMask.qml
+        FastBlur.qml
+        InnerShadow.qml
+        BrightnessContrast.qml
+        HueSaturation.qml
+        Threshold.qml
+        Pixelate.qml
+        ZoomBlur.qml
+        RadialBlur.qml
+        MotionBlur.qml
     RESOURCES
         "shaders/gaussianBlur.frag"
         "shaders/gaussianBlur.frag.qsb"

@@ -9,9 +9,6 @@ Item {
     property real spread: 0.0
     property bool autoHideSource: true
 
-    property Item __prevSource: null
-    property bool __prevVisible: true
-
     readonly property real __r: Math.max(0, radius)
     readonly property real __ds: __r > 128 ? 4.0 : (__r > 32 ? 2.0 : 1.0)
     readonly property real __kr: Math.max(1.0, Math.floor(__r / __ds))
@@ -21,25 +18,11 @@ Item {
     readonly property real __texH: Math.ceil(((source ? source.height : height) + __pad * 2) / __ds) || 1
     readonly property vector2d __px: Qt.vector2d(1.0 / __texW, 1.0 / __texH)
 
-    onSourceChanged: {
-        if (__prevSource)
-            __prevSource.visible = __prevVisible
-        if (source && autoHideSource) {
-            __prevVisible = source.visible
-            source.visible = false
-        }
-        __prevSource = source
-    }
-
-    Component.onDestruction: {
-        if (source && autoHideSource)
-            source.visible = __prevVisible
-    }
-
     ShaderEffectSource {
         id: srcTex
         visible: false
         sourceItem: root.source
+        hideSource: root.autoHideSource
         sourceRect: Qt.rect(
             -root.__pad, -root.__pad,
             root.__texW * root.__ds,
